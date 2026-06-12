@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Raj J — Mobile App Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  /* ── Reset & Base ─────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink:     #0F1117;
+    --ink2:    #2D3142;
+    --mid:     #5C6070;
+    --muted:   #9399A6;
+    --line:    #E4E7EF;
+    --bg:      #F8F9FC;
+    --white:   #FFFFFF;
+    --accent:  #1A6CF6;
+    --accent2: #0EA47A;
+    --tag-bg:  #EEF3FF;
+    --tag-fg:  #1A6CF6;
+    --card-bg: #FFFFFF;
+    --hero-grad: linear-gradient(135deg, #0F1117 0%, #1B2340 100%);
+    --font-main: 'Space Grotesk', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+    --radius: 12px;
+    --shadow: 0 2px 16px rgba(15,17,23,0.08);
+    --shadow-lg: 0 8px 40px rgba(15,17,23,0.13);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-main);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* ── Nav ─────────────────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    height: 60px;
+    background: rgba(15,17,23,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: 14px; font-weight: 500;
+    color: #fff; letter-spacing: 0.04em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.65);
+    transition: color .2s;
+    letter-spacing: 0.02em;
+  }
+  .nav-links a:hover { color: #fff; }
+
+  /* ── Hero ────────────────────────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    background: var(--hero-grad);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 100px clamp(1.5rem, 8vw, 7rem) 80px;
+    position: relative; overflow: hidden;
+  }
+  /* Decorative grid lines */
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(26,108,246,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,108,246,0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+  /* Glow orb */
+  #hero::after {
+    content: '';
+    position: absolute;
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,108,246,0.18) 0%, transparent 70%);
+    top: -80px; right: -80px;
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: .6rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 28px; height: 1px; background: var(--accent);
+  }
+  .hero-name {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 700; line-height: 1.05;
+    color: #fff; letter-spacing: -0.03em;
+    margin-bottom: .5rem;
+  }
+  .hero-name em {
+    font-style: normal;
+    background: linear-gradient(90deg, #1A6CF6, #0EA47A);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-role {
+    font-size: clamp(1rem, 2.2vw, 1.3rem);
+    color: rgba(255,255,255,0.55);
+    font-weight: 400; margin-bottom: 1.8rem;
+    letter-spacing: 0.01em;
+  }
+  .hero-tagline {
+    font-size: clamp(.9rem, 1.5vw, 1.05rem);
+    color: rgba(255,255,255,0.45);
+    max-width: 540px; line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: .6rem;
+    margin-bottom: 2.8rem;
+  }
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 11px; font-weight: 500;
+    padding: .3rem .75rem; border-radius: 4px;
+    border: 1px solid rgba(26,108,246,0.35);
+    color: rgba(255,255,255,0.7);
+    background: rgba(26,108,246,0.08);
+    letter-spacing: 0.04em;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .75rem 1.6rem; border-radius: 8px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: all .2s; letter-spacing: 0.01em;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    box-shadow: 0 4px 16px rgba(26,108,246,0.35);
+  }
+  .btn-primary:hover { background: #1460d8; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.8);
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .4rem;
+    color: rgba(255,255,255,0.3); font-size: 11px;
+    font-family: var(--font-mono); letter-spacing: 0.08em;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll svg { width: 16px; height: 16px; }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+  .hero-stats {
+    position: absolute; right: clamp(1.5rem, 8vw, 7rem); bottom: 5rem;
+    display: flex; flex-direction: column; gap: 1.4rem;
+  }
+  .stat {
+    text-align: right;
+  }
+  .stat-num {
+    font-size: 2rem; font-weight: 700; color: #fff;
+    line-height: 1; letter-spacing: -0.04em;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label {
+    font-size: 11px; color: rgba(255,255,255,0.4);
+    font-family: var(--font-mono); letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── Section wrapper ────────────────────────────────────────────── */
+  section {
+    padding: 5rem clamp(1.5rem, 8vw, 7rem);
+  }
+  .sec-label {
+    font-family: var(--font-mono);
+    font-size: 11px; color: var(--accent);
+    letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: .6rem;
+    display: flex; align-items: center; gap: .6rem;
+  }
+  .sec-label::before {
+    content: ''; display: block;
+    width: 20px; height: 1px; background: var(--accent);
+  }
+  .sec-title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700; color: var(--ink);
+    letter-spacing: -0.02em; margin-bottom: 3rem;
+    line-height: 1.2;
+  }
+
+  /* ── About ────────────────────────────────────────────────────────── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start;
+  }
+  .about-text p {
+    color: var(--mid); line-height: 1.8;
+    margin-bottom: 1.2rem; font-size: 15.5px;
+  }
+  .about-text p strong { color: var(--ink); font-weight: 600; }
+  .about-meta { display: flex; flex-direction: column; gap: 1rem; }
+  .about-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem 1.2rem; border-radius: var(--radius);
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .about-item-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--tag-bg); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .about-item-text strong {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--ink); margin-bottom: 2px;
+  }
+  .about-item-text span { font-size: 13px; color: var(--mid); }
+
+  /* ── Skills ───────────────────────────────────────────────────────── */
+  #skills { background: var(--bg); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+  .skill-card {
+    background: var(--white); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 1.4rem;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .skill-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .skill-card-head {
+    display: flex; align-items: center; gap: .75rem;
+    margin-bottom: 1rem;
+  }
+  .skill-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .skill-icon.blue  { background: #EEF3FF; }
+  .skill-icon.green { background: #E8F5F0; }
+  .skill-icon.purple{ background: #F3EEFF; }
+  .skill-icon.orange{ background: #FFF4EC; }
+  .skill-icon.teal  { background: #E6FAFA; }
+  .skill-card-head h4 {
+    font-size: 14px; font-weight: 600; color: var(--ink);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .skill-tag {
+    font-family: var(--font-mono); font-size: 11px;
+    padding: .22rem .6rem; border-radius: 4px;
+    background: var(--tag-bg); color: var(--tag-fg);
+    font-weight: 500;
+  }
+  .skill-tag.green { background: #E8F5F0; color: #0EA47A; }
+  .skill-tag.purple{ background: #F3EEFF; color: #7C3AED; }
+  .skill-tag.orange{ background: #FFF4EC; color: #D97706; }
+  .skill-tag.teal  { background: #E6FAFA; color: #0891B2; }
+
+  /* ── Projects ─────────────────────────────────────────────────────── */
+  #projects { background: var(--white); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--bg); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden;
+    transition: box-shadow .25s, transform .25s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+  .project-card.featured {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .project-card-top {
+    padding: 1.5rem 1.5rem 0;
+    display: flex; align-items: flex-start; justify-content: space-between;
+  }
+  .project-emoji {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .project-emoji.fintech  { background: linear-gradient(135deg,#EEF3FF,#D6E4FF); }
+  .project-emoji.crm      { background: linear-gradient(135deg,#E8F5F0,#C6F0E0); }
+  .project-emoji.backend  { background: linear-gradient(135deg,#FFF4EC,#FFE4CC); }
+  .project-emoji.native   { background: linear-gradient(135deg,#F3EEFF,#E4D4FF); }
+  .project-live {
+    display: flex; align-items: center; gap: .3rem;
+    font-size: 11px; font-weight: 600; color: var(--accent2);
+    font-family: var(--font-mono); letter-spacing: 0.04em;
+  }
+  .project-live::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent2);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; } 50% { opacity: 0.4; }
+  }
+  .project-card-body { padding: 1rem 1.5rem 1.5rem; flex: 1; }
+  .project-card-body h3 {
+    font-size: 16px; font-weight: 600; color: var(--ink);
+    margin-bottom: .3rem; line-height: 1.3;
+  }
+  .project-company {
+    font-size: 12px; color: var(--accent); font-weight: 500;
+    font-family: var(--font-mono); margin-bottom: .75rem;
+  }
+  .project-desc {
+    font-size: 13.5px; color: var(--mid); line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+  .project-stack { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+  .stack-tag {
+    font-family: var(--font-mono); font-size: 10.5px;
+    padding: .2rem .55rem; border-radius: 4px;
+    background: var(--white); color: var(--mid);
+    border: 1px solid var(--line); font-weight: 500;
+  }
+  .project-links { display: flex; gap: .7rem; }
+  .proj-link {
+    display: inline-flex; align-items: center; gap: .35rem;
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    padding: .35rem .8rem; border-radius: 6px;
+    border: 1px solid rgba(26,108,246,0.25);
+    background: var(--tag-bg);
+    transition: all .18s;
+  }
+  .proj-link:hover { background: var(--accent); color: #fff; }
+  .proj-link.green { color: var(--accent2); border-color: rgba(14,164,122,0.25); background: #E8F5F0; }
+  .proj-link.green:hover { background: var(--accent2); color: #fff; }
+
+  /* ── Experience ────────────────────────────────────────────────────── */
+  #experience { background: var(--bg); }
+  .exp-card {
+    background: var(--white); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 2rem;
+    box-shadow: var(--shadow);
+  }
+  .exp-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem; border-bottom: 1px solid var(--line);
+  }
+  .exp-company { font-size: 20px; font-weight: 700; color: var(--ink); }
+  .exp-role { font-size: 14px; color: var(--accent); font-weight: 600; margin-top: .2rem; }
+  .exp-sole {
+    display: inline-block; margin-top: .4rem;
+    font-size: 11px; font-weight: 600; color: var(--accent2);
+    background: #E8F5F0; padding: .2rem .6rem; border-radius: 4px;
+    font-family: var(--font-mono);
+  }
+  .exp-meta { text-align: right; }
+  .exp-date {
+    font-family: var(--font-mono); font-size: 12px;
+    color: var(--muted); font-weight: 500;
+  }
+  .exp-location { font-size: 13px; color: var(--muted); margin-top: .3rem; }
+  .exp-projects { display: flex; flex-direction: column; gap: 1.2rem; }
+  .exp-project {
+    padding: 1.2rem; border-radius: 8px;
+    background: var(--bg); border: 1px solid var(--line);
+  }
+  .exp-project-head {
+    display: flex; align-items: center; gap: .75rem;
+    margin-bottom: .6rem; flex-wrap: wrap;
+  }
+  .exp-project-head h4 { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .exp-tech {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--muted); background: var(--white);
+    padding: .18rem .55rem; border-radius: 4px;
+    border: 1px solid var(--line);
+  }
+  .exp-project ul { list-style: none; }
+  .exp-project ul li {
+    font-size: 13.5px; color: var(--mid);
+    padding: .3rem 0; padding-left: 1.1rem;
+    position: relative; line-height: 1.6;
+  }
+  .exp-project ul li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--accent); font-size: 12px;
+  }
+
+  /* ── Education & Cert ─────────────────────────────────────────────── */
+  #education { background: var(--white); }
+  .edu-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .edu-card {
+    padding: 1.6rem; border-radius: var(--radius);
+    background: var(--bg); border: 1px solid var(--line);
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .edu-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .edu-icon.blue   { background: var(--tag-bg); }
+  .edu-icon.green  { background: #E8F5F0; }
+  .edu-card-content {}
+  .edu-card-content h3 { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: .3rem; }
+  .edu-card-content p  { font-size: 13px; color: var(--mid); line-height: 1.6; }
+  .edu-card-content .edu-year {
+    display: inline-block; margin-top: .6rem;
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--accent); background: var(--tag-bg);
+    padding: .18rem .55rem; border-radius: 4px; font-weight: 500;
+  }
+
+  /* ── Contact ──────────────────────────────────────────────────────── */
+  #contact {
+    background: var(--ink);
+    color: #fff;
+  }
+  #contact .sec-label { color: var(--accent); }
+  #contact .sec-title { color: #fff; }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start;
+  }
+  .contact-intro { font-size: 16px; color: rgba(255,255,255,0.55); line-height: 1.8; }
+  .contact-links { display: flex; flex-direction: column; gap: .8rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem; border-radius: var(--radius);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: all .2s;
+  }
+  .contact-link:hover { background: rgba(26,108,246,0.15); border-color: rgba(26,108,246,0.35); }
+  .contact-link-icon {
+    width: 38px; height: 38px; border-radius: 8px;
+    background: rgba(26,108,246,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .contact-link-text strong { display: block; font-size: 13px; font-weight: 600; color: #fff; }
+  .contact-link-text span   { font-size: 12px; color: rgba(255,255,255,0.45); font-family: var(--font-mono); }
+
+  /* ── Footer ───────────────────────────────────────────────────────── */
+  footer {
+    background: #080A0F; color: rgba(255,255,255,0.3);
+    text-align: center; padding: 1.5rem;
+    font-size: 12px; font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── Scroll reveal ────────────────────────────────────────────────── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── Responsive ───────────────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .about-grid, .edu-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { display: none; }
+    .nav-links { display: none; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    section { padding: 3.5rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Nav ─────────────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo"><span>raj</span>.dev</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ── Hero ────────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-eyebrow">Available for opportunities</div>
+  <h1 class="hero-name">Raj J<br/><em>Mobile Developer</em></h1>
+  <p class="hero-role">Flutter · Kotlin · Firebase · Spring MVC</p>
+  <p class="hero-tagline">
+    Sole mobile developer who shipped two live fintech apps — 
+    <strong style="color:rgba(255,255,255,0.75)">Exim Wakala</strong> and 
+    <strong style="color:rgba(255,255,255,0.75)">NdeHatru</strong> — 
+    serving users across Djibouti and Comoros on both Google Play and the App Store.
+  </p>
+  <div class="hero-badges">
+    <span class="badge">Flutter</span>
+    <span class="badge">Dart</span>
+    <span class="badge">Firebase</span>
+    <span class="badge">GetX</span>
+    <span class="badge">Kotlin</span>
+    <span class="badge">KMP</span>
+    <span class="badge">Spring MVC</span>
+    <span class="badge">PostgreSQL</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      View Projects
+    </a>
+    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    <a href="Raj_J_T1_ClassicElegant.pdf" download class="btn btn-outline" style="border-color:rgba(14,164,122,0.4);color:rgba(14,164,122,0.9)">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      Download Resume
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">2<span>+</span></div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Live Production Apps</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3<span>+</span></div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    scroll
+  </div>
+</section>
+
+<!-- ── About ────────────────────────────────────────────────────────── -->
+<section id="about">
+  <div class="sec-label">Who I Am</div>
+  <h2 class="sec-title">About Me</h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>
+        I'm <strong>Raj J</strong>, a Mobile App Developer based in Chennai with 2+ years of hands-on 
+        experience building production-grade applications in the fintech space. 
+        I joined <strong>HDSOFT Systems Private Limited</strong> in February 2024 as the 
+        <strong>sole mobile developer</strong> in a 7-member team.
+      </p>
+      <p>
+        My work is live — <strong>Exim Wakala</strong> (Djibouti) and <strong>NdeHatru</strong> (Comoros) 
+        are real agency banking apps used by real people, available on both the Google Play Store and 
+        Apple App Store. Building these taught me everything from Firebase real-time sync to 
+        deployment pipelines across two platforms.
+      </p>
+      <p>
+        Outside mobile, I've built backend systems with <strong>Spring MVC and PostgreSQL</strong>, 
+        and I actively explore <strong>Kotlin Multiplatform (KMP)</strong> for cross-platform native 
+        development. I believe in owning the full picture — UI, logic, API, and deployment.
+      </p>
+      <p>
+        When I'm not coding, you'll find me playing <strong>cricket</strong>, out on a 
+        <strong>trek</strong>, or deep in a <strong>book</strong>.
+      </p>
+    </div>
+    <div class="about-meta">
+      <div class="about-item">
+        <div class="about-item-icon">📍</div>
+        <div class="about-item-text">
+          <strong>Location</strong>
+          <span>Chennai, Tamil Nadu, India</span>
+        </div>
+      </div>
+      <div class="about-item">
+        <div class="about-item-icon">🏢</div>
+        <div class="about-item-text">
+          <strong>Current Company</strong>
+          <span>HDSOFT Systems Private Limited</span>
+        </div>
+      </div>
+      <div class="about-item">
+        <div class="about-item-icon">💼</div>
+        <div class="about-item-text">
+          <strong>Role</strong>
+          <span>Mobile App Developer (Sole Mobile Dev)</span>
+        </div>
+      </div>
+      <div class="about-item">
+        <div class="about-item-icon">🎓</div>
+        <div class="about-item-text">
+          <strong>Education</strong>
+          <span>BCA — Crescent Institute of Science & Technology, 2022</span>
+        </div>
+      </div>
+      <div class="about-item">
+        <div class="about-item-icon">🌍</div>
+        <div class="about-item-text">
+          <strong>Apps Live In</strong>
+          <span>Djibouti & Comoros (Africa) · Google Play + App Store</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Skills ─────────────────────────────────────────────────────── -->
+<section id="skills">
+  <div class="sec-label">What I Build With</div>
+  <h2 class="sec-title">Technical Skills</h2>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <div class="skill-card-head">
+        <div class="skill-icon blue">📱</div>
+        <h4>Mobile Development</h4>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Flutter</span>
+        <span class="skill-tag">Dart</span>
+        <span class="skill-tag">Kotlin</span>
+        <span class="skill-tag">KMP</span>
+        <span class="skill-tag">Android SDK</span>
+        <span class="skill-tag">iOS</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-head">
+        <div class="skill-icon green">⚙️</div>
+        <h4>State Management</h4>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag green">GetX</span>
+        <span class="skill-tag green">Provider</span>
+        <span class="skill-tag green">Reactive UI</span>
+        <span class="skill-tag green">DI Patterns</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-head">
+        <div class="skill-icon orange">🔥</div>
+        <h4>Cloud & Backend</h4>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag orange">Firebase Auth</span>
+        <span class="skill-tag orange">Firestore</span>
+        <span class="skill-tag orange">FCM</span>
+        <span class="skill-tag orange">Storage</span>
+        <span class="skill-tag orange">Spring MVC</span>
+        <span class="skill-tag orange">REST APIs</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-head">
+        <div class="skill-icon purple">🗄️</div>
+        <h4>Database</h4>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag purple">PostgreSQL</span>
+        <span class="skill-tag purple">Firestore</span>
+        <span class="skill-tag purple">Schema Design</span>
+        <span class="skill-tag purple">Query Optimization</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-head">
+        <div class="skill-icon teal">🛠️</div>
+        <h4>Tools & Platforms</h4>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag teal">Git</span>
+        <span class="skill-tag teal">GitHub</span>
+        <span class="skill-tag teal">Android Studio</span>
+        <span class="skill-tag teal">VS Code</span>
+        <span class="skill-tag teal">Postman</span>
+        <span class="skill-tag teal">Play Console</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-head">
+        <div class="skill-icon blue">🚀</div>
+        <h4>Deployment</h4>
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Google Play Store</span>
+        <span class="skill-tag">Apple App Store</span>
+        <span class="skill-tag">Flutter Web</span>
+        <span class="skill-tag">CI/CD</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Projects ─────────────────────────────────────────────────────── -->
+<section id="projects">
+  <div class="sec-label">What I've Built</div>
+  <h2 class="sec-title">Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card featured reveal">
+      <div class="project-card-top">
+        <div class="project-emoji fintech">🏦</div>
+        <span class="project-live">LIVE</span>
+      </div>
+      <div class="project-card-body">
+        <div class="project-company">HDSOFT Systems · Production</div>
+        <h3>Exim Wakala — Agency Banking App (Djibouti)</h3>
+        <p class="project-desc">
+          A live agency banking application serving users in Djibouti. Built wallet-based 
+          and account-based banking flows with secure transactions, real-time updates, 
+          and push notifications. Deployed to both Google Play Store and Apple App Store.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">Flutter</span>
+          <span class="stack-tag">Dart</span>
+          <span class="stack-tag">GetX</span>
+          <span class="stack-tag">Firebase</span>
+          <span class="stack-tag">Android</span>
+          <span class="stack-tag">iOS</span>
+        </div>
+        <div class="project-links">
+          <a href="https://play.google.com/store/search?q=Exim+Wakala" target="_blank" class="proj-link green">▶ Play Store</a>
+          <a href="https://apps.apple.com/search?term=Exim+Wakala" target="_blank" class="proj-link">🍎 App Store</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card featured reveal">
+      <div class="project-card-top">
+        <div class="project-emoji fintech">💳</div>
+        <span class="project-live">LIVE</span>
+      </div>
+      <div class="project-card-body">
+        <div class="project-company">HDSOFT Systems · Production</div>
+        <h3>NdeHatru — Agency Banking App (Comoros)</h3>
+        <p class="project-desc">
+          A production agency banking app for Comoros. Features account management, 
+          wallet transactions, and a secure dashboard. Built in parallel with Exim Wakala 
+          as the sole mobile developer — both live across Android and iOS.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">Flutter</span>
+          <span class="stack-tag">Dart</span>
+          <span class="stack-tag">GetX</span>
+          <span class="stack-tag">Firebase</span>
+          <span class="stack-tag">Android</span>
+          <span class="stack-tag">iOS</span>
+        </div>
+        <div class="project-links">
+          <a href="https://play.google.com/store/search?q=NdeHatru" target="_blank" class="proj-link green">▶ Play Store</a>
+          <a href="https://apps.apple.com/search?term=NdeHatru" target="_blank" class="proj-link">🍎 App Store</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-card-top">
+        <div class="project-emoji crm">📊</div>
+      </div>
+      <div class="project-card-body">
+        <div class="project-company">HDSOFT Systems · Internal Tool</div>
+        <h3>Custom CRM Portal</h3>
+        <p class="project-desc">
+          An internal Customer Relationship Management web portal built with Flutter Web. 
+          Manages client data, leads, and business workflows for the company with 
+          responsive UI and full REST API integration.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">Flutter Web</span>
+          <span class="stack-tag">Dart</span>
+          <span class="stack-tag">REST APIs</span>
+          <span class="stack-tag">GetX</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-card-top">
+        <div class="project-emoji backend">🖥️</div>
+      </div>
+      <div class="project-card-body">
+        <div class="project-company">HDSOFT Systems · Backend</div>
+        <h3>Retail Banking Backoffice Portal</h3>
+        <p class="project-desc">
+          A full backend system for retail banking operations built with Spring MVC and 
+          PostgreSQL. Includes REST APIs, database schema design, and optimized queries 
+          for transaction data and reporting.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">Spring MVC</span>
+          <span class="stack-tag">Java</span>
+          <span class="stack-tag">PostgreSQL</span>
+          <span class="stack-tag">REST API</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-card-top">
+        <div class="project-emoji native">🤖</div>
+      </div>
+      <div class="project-card-body">
+        <div class="project-company">Personal Projects</div>
+        <h3>Native Android & KMP Explorations</h3>
+        <p class="project-desc">
+          Personal projects exploring native Android development with Kotlin and 
+          Kotlin Multiplatform (KMP) for sharing business logic across Android and iOS. 
+          Focus on MVVM architecture, Jetpack components, and clean code patterns.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">Kotlin</span>
+          <span class="stack-tag">KMP</span>
+          <span class="stack-tag">MVVM</span>
+          <span class="stack-tag">Jetpack</span>
+          <span class="stack-tag">Android</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/raj-j" target="_blank" class="proj-link">⌥ GitHub</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Experience ───────────────────────────────────────────────────── -->
+<section id="experience">
+  <div class="sec-label">Where I've Worked</div>
+  <h2 class="sec-title">Work Experience</h2>
+  <div class="exp-card reveal">
+    <div class="exp-header">
+      <div>
+        <div class="exp-company">HDSOFT Systems Private Limited</div>
+        <div class="exp-role">Mobile App Developer</div>
+        <span class="exp-sole">Sole Mobile Developer · Team of 7</span>
+      </div>
+      <div class="exp-meta">
+        <div class="exp-date">Feb 2024 – Present</div>
+        <div class="exp-location">📍 Chennai, India</div>
+      </div>
+    </div>
+    <div class="exp-projects">
+      <div class="exp-project">
+        <div class="exp-project-head">
+          <h4>Exim Wakala & NdeHatru — Agency Banking Apps</h4>
+          <span class="exp-tech">Flutter · Android & iOS</span>
+        </div>
+        <ul>
+          <li>Sole mobile developer for two live fintech apps deployed on Google Play Store and Apple App Store.</li>
+          <li>Built wallet-based and account-based banking flows with secure transaction handling and real-time Firebase integration (Auth, Firestore, FCM, Storage).</li>
+          <li>Used GetX for scalable state management, routing, and dependency injection across both apps.</li>
+          <li>Collaborated with backend and QA teams in a 7-member cross-functional setup for banking-standard compliance.</li>
+        </ul>
+      </div>
+      <div class="exp-project">
+        <div class="exp-project-head">
+          <h4>CRM Portal</h4>
+          <span class="exp-tech">Flutter Web</span>
+        </div>
+        <ul>
+          <li>Built a custom internal CRM portal using Flutter Web with responsive UI and REST API integration.</li>
+          <li>Managed client data, leads, and business workflows with clean, maintainable architecture.</li>
+        </ul>
+      </div>
+      <div class="exp-project">
+        <div class="exp-project-head">
+          <h4>Retail Banking Backoffice Portal</h4>
+          <span class="exp-tech">Spring MVC · PostgreSQL</span>
+        </div>
+        <ul>
+          <li>Developed backend REST APIs using Spring MVC (Java) for retail banking backoffice operations.</li>
+          <li>Designed and maintained PostgreSQL schemas with optimized queries for transaction data.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Education ────────────────────────────────────────────────────── -->
+<section id="education">
+  <div class="sec-label">Learning Path</div>
+  <h2 class="sec-title">Education & Certification</h2>
+  <div class="edu-grid reveal">
+    <div class="edu-card">
+      <div class="edu-icon blue">🎓</div>
+      <div class="edu-card-content">
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <p>B.S. Abdur Rahman Crescent Institute of Science and Technology<br/>Vandalur, Chennai</p>
+        <span class="edu-year">Graduated 2022</span>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon green">📜</div>
+      <div class="edu-card-content">
+        <h3>Full Stack Development — MERN Stack</h3>
+        <p>DevTown Online Institute<br/>MongoDB · Express · React · Node.js</p>
+        <span class="edu-year">Certified</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Contact ──────────────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="sec-label">Let's Connect</div>
+  <h2 class="sec-title">Get in Touch</h2>
+  <div class="contact-grid reveal">
+    <div>
+      <p class="contact-intro">
+        I'm open to new opportunities — full-time roles, freelance projects, 
+        or just a conversation about mobile development. 
+        If you're building something interesting, reach out.
+      </p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:thisisraj2k02@gmail.com" class="contact-link">
+        <div class="contact-link-icon">✉️</div>
+        <div class="contact-link-text">
+          <strong>Email</strong>
+          <span>thisisraj2k02@gmail.com</span>
+        </div>
+      </a>
+      <a href="tel:+917558140032" class="contact-link">
+        <div class="contact-link-icon">📞</div>
+        <div class="contact-link-text">
+          <strong>Phone</strong>
+          <span>+91 7558140032</span>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/raj-j-133782228" target="_blank" class="contact-link">
+        <div class="contact-link-icon">💼</div>
+        <div class="contact-link-text">
+          <strong>LinkedIn</strong>
+          <span>linkedin.com/in/raj-j-133782228</span>
+        </div>
+      </a>
+      <a href="https://github.com/raj-j" target="_blank" class="contact-link">
+        <div class="contact-link-icon">⌥</div>
+        <div class="contact-link-text">
+          <strong>GitHub</strong>
+          <span>github.com/raj-j</span>
+        </div>
+      </a>
+      <a href="#" class="contact-link">
+        <div class="contact-link-icon">🌐</div>
+        <div class="contact-link-text">
+          <strong>Portfolio</strong>
+          <span>raj-j.github.io</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ───────────────────────────────────────────────────────── -->
+<footer>
+  Raj J · Mobile App Developer · Chennai, India · Built with HTML & CSS
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => io.observe(r));
+
+  // Nav active highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#'+current
+        ? '#fff' : 'rgba(255,255,255,0.65)';
+    });
+  });
+</script>
+</body>
+</html>
